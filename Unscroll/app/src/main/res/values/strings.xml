@@ -92,5 +92,4 @@
         <item quantity="one">%1$d attempt today · %2$d all-time</item>
         <item quantity="other">%1$d attempts today · %2$d all-time</item>
     </plurals>
-    <string name="overlay_dismiss">Tap anywhere to close</string>
 </resources>

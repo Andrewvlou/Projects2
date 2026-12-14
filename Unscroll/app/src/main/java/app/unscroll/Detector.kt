@@ -27,7 +27,7 @@ data class BlockerConfig(
 )
 
 enum class Action {
-    /** Leave the short-form section but stay in the app (tap another tab, or Back). */
+    /** Leave the short-form section but stay in the app (system Back). */
     LEAVE_SECTION,
 
     /** Leave the app entirely (go to the home screen). */
@@ -36,11 +36,7 @@ enum class Action {
 
 sealed class Verdict {
     data object Allow : Verdict()
-    data class Block(
-        val category: Category,
-        val action: Action,
-        val escapeFullIds: List<String> = emptyList(),
-    ) : Verdict()
+    data class Block(val category: Category, val action: Action) : Verdict()
 }
 
 object Detector {
@@ -76,8 +72,7 @@ object Detector {
             val inViewer = ids(rule.viewerIds).any(probe::isVisible)
             val onTab = !inViewer && ids(rule.tabIds).any(probe::isSelected)
             if (inViewer || onTab) {
-                val escape = rule.escapeTabId?.let { ids(listOf(it)) } ?: emptyList()
-                return Verdict.Block(rule.category, Action.LEAVE_SECTION, escape)
+                return Verdict.Block(rule.category, Action.LEAVE_SECTION)
             }
             return Verdict.Allow
         }

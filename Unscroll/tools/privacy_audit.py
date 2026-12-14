@@ -8,6 +8,8 @@ Fails (exit 1) if the compiled app could:
   * contain an analytics / ads / crash-reporting SDK
   * expose unprotected components, be debuggable or be backed up to the cloud
   * read on-screen text anywhere other than the browser address-bar check
+  * tap, type, scroll or gesture inside other apps (only system Back / Home)
+  * hide its code (obfuscation) or be incompletely signed
 
 Usage: python3 tools/privacy_audit.py app/build/outputs/apk/release/app-release.apk
 """
@@ -119,7 +121,22 @@ text_reads = sorted({f"{fc}->{fn}" for c, n, fc, fn in external_called
 check(len(text_reads) <= 1 and all("NodeProbe" in t or "addressBar" in t for t in text_reads),
       f"Only the browser address-bar probe reads node text ({text_reads})")
 
-# 5. Trackers / ads / analytics SDKs ------------------------------------------------------
+# Never acts *inside* another app: no taps, typing, scrolling or gestures. Only the
+# system-wide Back / Home actions (performGlobalAction) are allowed.
+acting = sorted({f"{fc}->{fn}" for c, n, fc, fn in external_called
+                 if (c == "Landroid/view/accessibility/AccessibilityNodeInfo;" and n == "performAction")
+                 or n == "dispatchGesture"})
+check(not acting, f"Never taps/types/scrolls inside other apps ({acting or 'only Back/Home'})")
+globals_used = sorted({fc for c, n, fc, fn in external_called if n == "performGlobalAction"})
+check(all("BlockerService" in g for g in globals_used), "Back/Home actions only come from the blocking service")
+
+# 5. Transparency: readable code, fully signed ---------------------------------------------
+app_classes = [c.name for c in dx.get_classes() if c.name.startswith("Lapp/unscroll/") and not c.is_external()]
+short = [c for c in app_classes if re.fullmatch(r"Lapp/unscroll/[a-z]{1,2};", c)]
+check(app_classes and not short, f"Code is not obfuscated (readable class names, e.g. {sorted(app_classes)[:3]})")
+check(a.is_signed_v1() and a.is_signed_v2() and a.is_signed_v3(), "Signed with APK signature schemes v1 + v2 + v3")
+
+# 6. Trackers / ads / analytics SDKs ------------------------------------------------------
 trackers = ("Lcom/google/firebase", "Lcom/google/android/gms", "Lcom/crashlytics", "Lio/sentry", "Lcom/facebook",
             "Lcom/appsflyer", "Lcom/adjust", "Lcom/mixpanel", "Lcom/amplitude", "Lcom/flurry", "Lcom/onesignal",
             "Lcom/google/ads", "Lcom/unity3d/ads", "Lcom/applovin", "Lcom/segment", "Lcom/bugsnag")
@@ -127,7 +144,7 @@ classes = {c.name for c in dx.get_classes()}
 found = sorted({t for t in trackers if any(c.startswith(t) for c in classes)})
 check(not found, f"No tracking/analytics/ads SDKs ({found or 'none'})")
 
-# 6. Hard-coded endpoints ------------------------------------------------------------------
+# 7. Hard-coded endpoints ------------------------------------------------------------------
 urls = sorted({s for d in dexes for s in d.get_strings() if re.search(r"https?://", str(s))
                and "schemas.android.com" not in str(s)})
 check(not urls, f"No hard-coded http(s) endpoints in code ({urls[:5]})")

@@ -1,3 +1,7 @@
+# Transparency: keep real class/method names in the release APK (no obfuscation), so the
+# code can be inspected by app-store scanners, antivirus engines and anyone curious.
+-dontobfuscate
+
 # Strip all android.util.Log calls from release builds so nothing can ever be logged.
 -assumenosideeffects class android.util.Log {
     public static int v(...);
@@ -12,3 +16,7 @@
 -keep class app.unscroll.BlockerService$NodeProbe {
     public java.lang.String addressBarUrl(java.util.List);
 }
+
+# Keep the blocking engine's methods un-inlined and un-merged, so the APK shows plainly that
+# Back/Home are only ever triggered from BlockerService.block().
+-keep class app.unscroll.BlockerService { *; }

@@ -18,6 +18,8 @@ import android.view.accessibility.AccessibilityNodeInfo
  *  - It recognises short-form screens purely by the app's internal element IDs. It never
  *    takes screenshots, never reads posts/messages/captions, and never stores or logs what
  *    it checks. The only data written is a +1 on the attempt counter.
+ *  - It only ever uses the system Back / Home actions. It never taps, types or scrolls
+ *    inside another app.
  *  - The app has no INTERNET permission, so nothing can leave the device.
  */
 class BlockerService : AccessibilityService(), SharedPreferences.OnSharedPreferenceChangeListener {
@@ -84,15 +86,15 @@ class BlockerService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         if (pkg !in watched) return
 
         val verdict = Detector.evaluate(pkg, cfg, NodeProbe(root))
-        if (verdict is Verdict.Block) block(pkg, verdict, root, now)
+        if (verdict is Verdict.Block) block(pkg, verdict, now)
     }
 
-    private fun block(pkg: String, verdict: Verdict.Block, root: AccessibilityNodeInfo, now: Long) {
+    private fun block(pkg: String, verdict: Verdict.Block, now: Long) {
         val decision = policy.decide(pkg, verdict, now)
         when (decision.action) {
-            Action.LEAVE_SECTION -> {
-                if (!tapEscape(root, verdict.escapeFullIds)) performGlobalAction(GLOBAL_ACTION_BACK)
-            }
+            // Only the two system-wide navigation actions are ever used: the service never
+            // taps, types or scrolls inside another app.
+            Action.LEAVE_SECTION -> performGlobalAction(GLOBAL_ACTION_BACK)
             Action.LEAVE_APP -> performGlobalAction(GLOBAL_ACTION_HOME)
         }
         val stats = if (decision.countAsNewAttempt) prefs.recordAttempt(verdict.category) else prefs.stats()
@@ -101,24 +103,6 @@ class BlockerService : AccessibilityService(), SharedPreferences.OnSharedPrefere
         // Give the app a moment to react, then look again in case the user is still there.
         suppressUntil = now + SETTLE_MS
         scheduleCheck(SETTLE_MS + CHECK_DELAY_MS)
-    }
-
-    /** Taps e.g. Instagram's "Home" tab to leave Reels without leaving the app. */
-    private fun tapEscape(root: AccessibilityNodeInfo, ids: List<String>): Boolean {
-        for (id in ids) {
-            for (node in root.findAccessibilityNodeInfosByViewId(id)) {
-                var n: AccessibilityNodeInfo? = node
-                var depth = 0
-                while (n != null && depth < 4) {
-                    if (n.isClickable && n.isVisibleToUser) {
-                        return n.performAction(AccessibilityNodeInfo.ACTION_CLICK)
-                    }
-                    n = n.parent
-                    depth++
-                }
-            }
-        }
-        return false
     }
 
     override fun onInterrupt() = Unit

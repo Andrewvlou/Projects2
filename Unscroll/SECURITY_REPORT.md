@@ -1,18 +1,18 @@
-# Unscroll 1.0.0 — Privacy & Security Report
+# Unscroll 1.0.1 — Privacy & Security Report
 
-APK: `release/Unscroll-1.0.0.apk` · SHA-256 `2d021be999ad8faff1e6aca1f724ca2197dda4aa4981793d8ba9ce88757f9b82`
+APK: `release/Unscroll-1.0.1.apk` · SHA-256 `3d0d8700ed7d9d78c18f771bdf50eb5aff5ec317168fb1dc49cc6b80cb99bfea`
 Scanned 2026-12-14.
 
 ## Summary
 
 | Check | Tool | Result |
 |---|---|---|
-| Privacy audit of the compiled APK (permissions, APIs, trackers, accessibility powers) | androguard 4.1.4 + `tools/privacy_audit.py` | **38 / 38 passed** |
+| Privacy audit of the compiled APK (permissions, APIs, trackers, accessibility powers) | androguard 4.1.4 + `tools/privacy_audit.py` | **42 / 42 passed** |
 | Static security scan (source + merged manifest) | MobSF mobsfscan 1.2.0 (+ semgrep rules) | **0 errors, 0 warnings** (5 info notes, all not applicable, see below) |
 | Lint: security and correctness | Android Lint (AGP 8.7.3), security checks fatal | **0 issues** |
 | Compiler | Kotlin 2.0.21 with all warnings treated as errors | **clean** |
 | Unit and app tests | JUnit + Robolectric (screens, service, overlay) | **30 / 30 passed** |
-| Signature | apksigner | **verified** (APK Signature Scheme v2) |
+| Signature | apksigner | **verified** (v1 + v2 + v3 schemes) |
 | Third-party code in the APK | Gradle dependency tree | **only** `kotlin-stdlib` |
 
 ## Privacy guarantees (verified in the compiled APK)
@@ -54,6 +54,10 @@ Scanned 2026-12-14.
   PASS  Never uses writing files
   PASS  Never calls AccessibilityService.takeScreenshot
   PASS  Only the browser address-bar probe reads node text (['Lapp/unscroll/BlockerService$NodeProbe;->addressBarUrl'])
+  PASS  Never taps/types/scrolls inside other apps (only Back/Home)
+  PASS  Back/Home actions only come from the blocking service
+  PASS  Code is not obfuscated (readable class names, e.g. ['Lapp/unscroll/Action;', 'Lapp/unscroll/AppPickerActivity$$ExternalSyntheticLambda1;', 'Lapp/unscroll/AppPickerActivity$$ExternalSyntheticLambda2;'])
+  PASS  Signed with APK signature schemes v1 + v2 + v3
   PASS  No tracking/analytics/ads SDKs (none)
   PASS  No hard-coded http(s) endpoints in code ([])
 ```
@@ -70,6 +74,21 @@ Scanned 2026-12-14.
 | 6 | Lint (14 warnings) | Plurals, locale number formatting, unused resources, obsolete resource folder | All fixed; Lint is now clean |
 | 7 | Manual review | The installed-apps list was re-queried on every settings change | Cached in `onResume` |
 | 8 | Manual review | Instagram usernames starting with "reel" (instagram.com/reelfan) would have matched | URL matching now compares whole path segments (unit-tested) |
+
+## 1.0.1: changes for Google Play Protect and Xiaomi security scans
+
+Sideloaded apps that use an Accessibility service are judged mainly on whether they *behave
+like* banking trojans, which also rely on Accessibility. 1.0.1 drops every such pattern the
+app doesn't need:
+
+| Malware-like pattern | 1.0.0 | 1.0.1 |
+|---|---|---|
+| Taps buttons inside other apps | tapped Instagram's Home tab | **removed**: only system Back / Home |
+| Full-screen overlay that captures touches over other apps | yes (tap to dismiss) | **removed**: small banner that can't be touched (`FLAG_NOT_TOUCHABLE`), touches pass through |
+| Obfuscated code (class names like `a.h`) | yes (R8 renaming) | **removed**: `-dontobfuscate`, readable names for scanners |
+| Missing legacy signature (some AV engines only check v1) | v2 only | **v1 + v2 + v3** |
+
+All four are now enforced by `tools/privacy_audit.py`.
 
 ## MobSF notes left as is (not applicable)
 

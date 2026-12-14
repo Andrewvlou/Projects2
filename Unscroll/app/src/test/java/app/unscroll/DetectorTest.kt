@@ -38,7 +38,6 @@ class DetectorTest {
         v as Verdict.Block
         assertEquals(Category.INSTAGRAM_REELS, v.category)
         assertEquals(Action.LEAVE_SECTION, v.action) // stays inside Instagram
-        assertEquals(listOf("com.instagram.android:id/feed_tab"), v.escapeFullIds)
 
         val feed = FakeProbe(visible = setOf("com.instagram.android:id/feed_tab", "com.instagram.android:id/row_feed_photo"))
         assertEquals(Verdict.Allow, Detector.evaluate("com.instagram.android", cfg(), feed))

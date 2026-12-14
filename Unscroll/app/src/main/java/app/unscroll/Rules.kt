@@ -34,14 +34,12 @@ enum class Mode(val id: Int) {
  *                  swipe feed). Matching any of these means the user is in short-form content,
  *                  no matter how they got there (tab, DM, notification, shared link, search...).
  * @param tabIds    Bottom-navigation tab IDs that mean short-form when *selected*.
- * @param escapeTabId A tab to tap to leave the short-form section (falls back to Back).
  */
 data class SectionRule(
     val category: Category,
     val packages: Set<String>,
     val viewerIds: List<String>,
     val tabIds: List<String> = emptyList(),
-    val escapeTabId: String? = null,
 )
 
 object Rules {
@@ -62,7 +60,6 @@ object Rules {
             packages = INSTAGRAM_PACKAGES,
             viewerIds = listOf("clips_viewer_view_pager", "clips_viewer_fragment_container", "root_clips_layout"),
             tabIds = listOf("clips_tab"),
-            escapeTabId = "feed_tab",
         ),
         SectionRule(
             category = Category.YOUTUBE_SHORTS,

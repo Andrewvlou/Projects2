@@ -1,7 +1,6 @@
 package app.unscroll
 
 import android.accessibilityservice.AccessibilityService
-import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
 import android.os.Handler
@@ -15,8 +14,9 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 /**
- * The "nope" card shown for a couple of seconds after a block. It is an accessibility
- * overlay, which needs no extra permission and is drawn only by this service.
+ * A small notification-style card shown for a couple of seconds after a block.
+ * It is deliberately NOT touchable and does not cover the screen: touches pass straight
+ * through to whatever is underneath, so it can never capture input from another app.
  */
 class BlockOverlay(private val service: AccessibilityService) {
 
@@ -33,7 +33,7 @@ class BlockOverlay(private val service: AccessibilityService) {
         val card = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(dp(28), dp(28), dp(28), dp(24))
+            setPadding(dp(22), dp(18), dp(22), dp(18))
             background = GradientDrawable().apply {
                 cornerRadius = dp(28).toFloat()
                 setColor(ctx.getColor(R.color.card))
@@ -43,33 +43,30 @@ class BlockOverlay(private val service: AccessibilityService) {
         card.addView(ImageView(ctx).apply {
             setImageResource(R.mipmap.ic_launcher)
             contentDescription = null
-        }, LinearLayout.LayoutParams(dp(72), dp(72)))
-        card.addView(text(ctx.getString(R.string.overlay_title, category.label), 22f, true, R.color.text_primary).apply {
-            setPadding(0, dp(16), 0, dp(6))
+        }, LinearLayout.LayoutParams(dp(48), dp(48)))
+        card.addView(text(ctx.getString(R.string.overlay_title, category.label), 18f, true, R.color.text_primary).apply {
+            setPadding(0, dp(10), 0, dp(4))
         })
-        card.addView(text(ctx.getString(R.string.overlay_body), 15f, false, R.color.text_secondary))
+        card.addView(text(ctx.getString(R.string.overlay_body), 14f, false, R.color.text_secondary))
         card.addView(text(ctx.resources.getQuantityString(R.plurals.overlay_count, today, today, total), 15f, true, R.color.brand_accent).apply {
-            setPadding(0, dp(18), 0, 0)
-        })
-        card.addView(text(ctx.getString(R.string.overlay_dismiss), 13f, false, R.color.text_secondary).apply {
-            setPadding(0, dp(14), 0, 0)
+            setPadding(0, dp(10), 0, 0)
         })
 
         val root = LinearLayout(ctx).apply {
-            gravity = Gravity.CENTER
-            setBackgroundColor(Color.argb(200, 10, 6, 24))
-            setPadding(dp(32), dp(32), dp(32), dp(32))
+            setPadding(dp(16), dp(16), dp(16), dp(16))
             addView(card, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
-            setOnClickListener { hide() }
         }
 
         val lp = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.MATCH_PARENT,
+            WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
-            WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE or WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+            WindowManager.LayoutParams.FLAG_NOT_TOUCHABLE or WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT,
-        )
+        ).apply {
+            gravity = Gravity.TOP
+            y = dp(32)
+        }
         try {
             wm.addView(root, lp)
             view = root
