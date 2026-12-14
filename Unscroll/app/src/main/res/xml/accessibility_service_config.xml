@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Deliberately minimal configuration:
+   * NO canTakeScreenshot      -> the service can never capture the screen.
+   * NO canRequestFilterKeyEvents -> it never sees what you type.
+   * NO canPerformGestures     -> it can only press Back / Home.
+   * flagReportViewIds         -> it identifies screens by the app's internal
+                                  element IDs (e.g. "clips_viewer_view_pager"),
+                                  not by reading text, images or video.
+   * packageNames is narrowed at runtime to the handful of apps being guarded,
+     so events from every other app (banking, messages, mail...) are never
+     delivered to it at all.
+-->
+<accessibility-service xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:accessibilityEventTypes="typeWindowStateChanged|typeWindowContentChanged"
+    android:accessibilityFeedbackType="feedbackGeneric"
+    android:accessibilityFlags="flagReportViewIds"
+    android:canRetrieveWindowContent="true"
+    android:description="@string/service_description"
+    android:summary="@string/service_summary"
+    android:isAccessibilityTool="false"
+    tools:targetApi="31"
+    android:notificationTimeout="200" />
