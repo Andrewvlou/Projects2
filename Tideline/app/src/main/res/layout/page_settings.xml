@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/page_settings"
+    style="@style/Page"
+    android:visibility="gone">
+
+    <LinearLayout style="@style/PageContent">
+
+        <TextView
+            style="@style/PageTitle"
+            android:text="@string/settings_title" />
+
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="@string/section_blocking" />
+
+            <TextView
+                android:id="@+id/choose_apps"
+                style="@style/RowButton"
+                android:layout_marginTop="6dp"
+                tools:text="Blocked apps · 3" />
+
+            <TextView
+                style="@style/Body"
+                android:layout_marginTop="-8dp"
+                android:text="@string/choose_apps_hint"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/choose_sites"
+                style="@style/RowButton"
+                android:layout_marginTop="4dp"
+                tools:text="Blocked websites · 3" />
+
+            <TextView
+                style="@style/Body"
+                android:layout_marginTop="-8dp"
+                android:text="@string/choose_sites_hint"
+                android:textSize="12sp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="4dp"
+                android:background="@color/divider" />
+
+            <Switch
+                android:id="@+id/opt_browsers"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/opt_browsers"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                tools:ignore="UseSwitchCompatOrMaterialXml" />
+
+            <TextView
+                style="@style/Body"
+                android:text="@string/opt_browsers_desc" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="@string/section_background" />
+
+            <TextView
+                android:id="@+id/access_row"
+                style="@style/RowButton"
+                android:layout_marginTop="6dp"
+                tools:text="Accessibility access · On" />
+
+            <TextView
+                android:id="@+id/opt_battery"
+                style="@style/RowButton"
+                android:text="@string/opt_battery" />
+
+            <TextView
+                style="@style/Body"
+                android:text="@string/opt_battery_desc" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="@string/privacy_title" />
+
+            <TextView
+                style="@style/Body"
+                android:layout_marginTop="8dp"
+                android:text="@string/privacy_body" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/version"
+            style="@style/Body"
+            android:layout_marginTop="16dp"
+            android:gravity="center"
+            android:textSize="12sp"
+            tools:text="Tideline 1.0.0" />
+    </LinearLayout>
+</ScrollView>

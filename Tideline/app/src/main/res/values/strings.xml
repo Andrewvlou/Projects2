@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Tideline</string>
+    <string name="tagline">Keep your apps. Stop the endless scroll.</string>
+
+    <!-- Accessibility service -->
+    <string name="service_label">Tideline blocker</string>
+    <string name="service_summary">Blocks Reels, Shorts, TikTok and other short-form feeds</string>
+    <string name="service_description">Tideline uses this access only to notice when a guarded app (like Instagram or YouTube) opens its short-form video section, and to press Back or Home for you.\n\nIt identifies those screens by the app\'s internal element IDs. It never takes screenshots, never reads your messages, posts, captions or what you type, never taps inside other apps, and only receives events from the apps it guards. Tideline has no internet permission: nothing ever leaves your phone.</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_stats">Stats</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Home -->
+    <string name="protection">Protection</string>
+    <plurals name="status_on">
+        <item quantity="one">On · guarding %1$d app</item>
+        <item quantity="other">On · guarding %1$d apps</item>
+    </plurals>
+    <string name="status_off">Off · short-form content is not blocked</string>
+    <string name="status_needs_access">On, but waiting for Accessibility access</string>
+    <plurals name="hero_today">
+        <item quantity="one">%1$d attempt blocked today</item>
+        <item quantity="other">%1$d attempts blocked today</item>
+    </plurals>
+    <string name="access_title">One step left</string>
+    <string name="access_body">To block short-form content in the background, turn on \"Tideline blocker\" in Accessibility settings.</string>
+    <string name="access_button">Open Accessibility settings</string>
+    <string name="access_restricted_hint">Toggle greyed out (\"Restricted setting\")? Open App info, tap ⋮ in the top corner, choose \"Allow restricted settings\", then try again.</string>
+    <string name="app_info_button">Open App info</string>
+    <string name="tamper_notice">Heads-up: protection was switched off from system settings on %1$s.</string>
+
+    <string name="mode_title">Blocking mode</string>
+    <string name="mode1_title">Short-form only</string>
+    <string name="mode1_desc">Blocks Reels, Shorts and short-video feeds. Everything else in Instagram, YouTube etc. keeps working, and it catches them however you open them (links, DMs, search, browsers).</string>
+    <string name="mode2_title">Short-form + apps</string>
+    <string name="mode2_desc">Also fully blocks the apps you choose.</string>
+    <string name="mode3_title">Short-form + apps + websites</string>
+    <string name="mode3_desc">Also blocks the websites you choose.</string>
+
+    <string name="strict_title">Strict mode</string>
+    <string name="strict_desc">Lock protection on for a while. Until it ends you can\'t turn Tideline off, lower the mode, or unblock apps and sites.</string>
+    <string name="strict_1h">1 hour</string>
+    <string name="strict_4h">4 hours</string>
+    <string name="strict_1d">1 day</string>
+    <string name="strict_active">Locked on until %1$s</string>
+    <string name="strict_confirm_title">Start strict mode?</string>
+    <string name="strict_confirm_body">Protection will be locked on for %1$s. You won\'t be able to turn it off early.</string>
+    <string name="strict_start">Lock it</string>
+    <string name="strict_blocked_title">Strict mode is on</string>
+    <string name="strict_blocked_body">This can\'t be changed until %1$s. Ride it out — you\'ve got this.</string>
+    <string name="ok">OK</string>
+
+    <!-- Stats -->
+    <string name="stats_title">Statistics</string>
+    <string name="counter_today">attempts blocked today</string>
+    <plurals name="counter_total">
+        <item quantity="one">%1$d blocked all-time</item>
+        <item quantity="other">%1$d blocked all-time</item>
+    </plurals>
+    <string name="week_title">Last 7 days</string>
+    <string name="breakdown_title">By platform</string>
+    <string name="counter_reset">Reset statistics</string>
+    <string name="counter_reset_confirm">Reset all attempt counters to zero?</string>
+    <string name="counter_empty">No attempts yet. Calm waters.</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="section_blocking">Blocking</string>
+    <plurals name="choose_apps">
+        <item quantity="one">Blocked apps · %1$d</item>
+        <item quantity="other">Blocked apps · %1$d</item>
+    </plurals>
+    <plurals name="choose_sites">
+        <item quantity="one">Blocked websites · %1$d</item>
+        <item quantity="other">Blocked websites · %1$d</item>
+    </plurals>
+    <string name="choose_apps_hint">Used in the \"apps\" modes.</string>
+    <string name="choose_sites_hint">Used in the \"websites\" mode.</string>
+    <string name="opt_browsers">Check browser address bar</string>
+    <string name="opt_browsers_desc">Catches short-form pages (youtube.com/shorts, instagram.com/reels, tiktok.com…) and blocked sites. Only the address bar of supported browsers is compared, in memory, then forgotten.</string>
+    <string name="section_background">Running in the background</string>
+    <string name="access_row_on">Accessibility access · On</string>
+    <string name="access_row_off">Accessibility access · Off</string>
+    <string name="opt_battery">Battery: allow background use</string>
+    <string name="opt_battery_desc">Some phones (Xiaomi, Samsung…) stop background apps to save battery. Set Tideline to \"Unrestricted\" / \"No restrictions\".</string>
+    <string name="privacy_title">Your privacy</string>
+    <string name="privacy_body">• No screenshots, no screen recording, no reading of text, images or video.\n• Recognises Reels/Shorts only by the app\'s internal element IDs.\n• Only receives events from the apps it guards — never from your bank, messages or mail.\n• Only uses the system Back / Home buttons; never taps inside other apps.\n• No internet permission: nothing can leave your phone. No ads, no analytics, no accounts.\n• Stores only your settings and attempt counts, on this device.</string>
+    <string name="version">Tideline %1$s</string>
+
+    <!-- Dialogs -->
+    <string name="disclosure_title">Before you continue</string>
+    <string name="disclosure_body">Tideline needs the Accessibility permission to block short-form content while other apps are open.\n\nWhat it uses it for:\n• Detecting the Reels/Shorts screen of guarded apps by internal element IDs.\n• Pressing Back or Home to get you out.\n• Reading only the address bar of supported browsers to spot short-form URLs.\n\nWhat it never does:\n• Take screenshots or record the screen.\n• Read your messages, posts, captions or keyboard.\n• Tap or type inside other apps.\n• Store or send anything — it has no internet access.</string>
+    <string name="disclosure_agree">I agree, continue</string>
+    <string name="cancel">Cancel</string>
+    <string name="turn_off_title">Turn protection off?</string>
+    <plurals name="turn_off_body">
+        <item quantity="one">You\'ve resisted %1$d time today. Take a breath — the button unlocks in a few seconds.</item>
+        <item quantity="other">You\'ve resisted %1$d times today. Take a breath — the button unlocks in a few seconds.</item>
+    </plurals>
+    <string name="turn_off_wait">Turn off (%1$d)</string>
+    <string name="turn_off_now">Turn off</string>
+    <string name="keep_on">Keep it on</string>
+
+    <!-- App picker / sites -->
+    <string name="pick_apps_title">Blocked apps</string>
+    <string name="pick_apps_hint">Checked apps are fully blocked in the \"apps\" modes. Settings and phone apps can\'t be blocked.</string>
+    <string name="loading">Loading…</string>
+    <string name="sites_title">Blocked websites</string>
+    <string name="sites_hint">Blocked in the \"websites\" mode in supported browsers, including all sub-domains. Tap one to remove it.</string>
+    <string name="sites_input_hint">e.g. reddit.com</string>
+    <string name="add">Add</string>
+    <string name="sites_invalid">That doesn\'t look like a website address.</string>
+    <string name="sites_remove">Remove %1$s?</string>
+    <string name="remove">Remove</string>
+    <string name="back">Back</string>
+    <string name="strict_no_unblock">Strict mode is on — you can add, but not remove, until it ends.</string>
+
+    <!-- Overlay -->
+    <string name="overlay_title">%1$s blocked</string>
+    <string name="overlay_body">Back to calmer waters.</string>
+    <plurals name="overlay_count">
+        <item quantity="one">%1$d attempt today · %2$d all-time</item>
+        <item quantity="other">%1$d attempts today · %2$d all-time</item>
+    </plurals>
+</resources>

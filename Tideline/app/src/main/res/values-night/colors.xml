@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#4FD1C5</color>
+    <color name="button">#138C87</color>
+    <color name="bg">#07131B</color>
+    <color name="card">#102330</color>
+    <color name="card_tint">#143440</color>
+    <color name="divider">#1E3644</color>
+    <color name="text_primary">#EAF3F5</color>
+    <color name="text_secondary">#9DB2BC</color>
+    <color name="bar_empty">#1E3644</color>
+    <color name="warn_bg">#3A2810</color>
+    <color name="warn_text">#FFD9A8</color>
+    <color name="nav_inactive">#6F8591</color>
+</resources>
